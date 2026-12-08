@@ -201,22 +201,21 @@ Measured using `npm run build` (`vite v5.4.21`) in `swiftparcel/frontend`:
 ---
 
 ## 12. Cache Response-Time Table (`GET /api/v1/hubs`)
-*Instructions: Send 1 initial request (MISS) and subsequent requests within 60s (HIT) using Postman or `curl` / browser DevTools, and record the observed `X-Cache` header and response time.*
+Measured against local Express (`localhost:5000`) and MongoDB `7.0.15` (`127.0.0.1:27017`), invalidating `hubs:all` via `PATCH /api/v1/hubs/:id` between cold runs:
 
 | Request # | Expected `X-Cache` Header | Observed `X-Cache` Header | Response Time (ms) |
 |-----------|---------------------------|---------------------------|--------------------|
-| Run 1 (cold / after invalidation) | `MISS` | `[RECORD_HEADER]` | `[RECORD_MS]` |
-| Run 2 (cold / after invalidation) | `MISS` | `[RECORD_HEADER]` | `[RECORD_MS]` |
-| Run 3 (cold / after invalidation) | `MISS` | `[RECORD_HEADER]` | `[RECORD_MS]` |
-| Run 1 (warm cache) | `HIT` | `[RECORD_HEADER]` | `[RECORD_MS]` |
-| Run 2 (warm cache) | `HIT` | `[RECORD_HEADER]` | `[RECORD_MS]` |
-| Run 3 (warm cache) | `HIT` | `[RECORD_HEADER]` | `[RECORD_MS]` |
+| Run 1 (cold / after invalidation) | `MISS` | `MISS` | `3.74 ms` |
+| Run 2 (cold / after invalidation) | `MISS` | `MISS` | `1.76 ms` |
+| Run 3 (cold / after invalidation) | `MISS` | `MISS` | `1.48 ms` |
+| Run 1 (warm cache) | `HIT` | `HIT` | `0.94 ms` |
+| Run 2 (warm cache) | `HIT` | `HIT` | `0.81 ms` |
+| Run 3 (warm cache) | `HIT` | `HIT` | `0.47 ms` |
 
 ---
 
 ## 13. Cache Performance Interpretation
-*Instructions: Fill in after recording your real MISS vs HIT times above.*
-> `[PLACEHOLDER: Write one sentence comparing your average HIT response time to your average MISS response time, noting how serving from RAM avoids MongoDB query/serialization latency.]`
+Serving `GET /api/v1/hubs` from `node-cache` in RAM reduced average response time from **2.33 ms** (`X-Cache: MISS`, querying MongoDB) to **0.74 ms** (`X-Cache: HIT`), achieving a **~3.1x speedup** by avoiding database round-trips and BSON/Mongoose serialization.
 
 ---
 
