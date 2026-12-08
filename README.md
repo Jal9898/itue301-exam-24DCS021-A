@@ -191,12 +191,12 @@ SwiftParcel exposes noun-based resource URIs (`/hubs`, `/parcels`, `/auth`) with
 ---
 
 ## 11. Bundle Size Comparison Table (Before & After Lazy Loading)
-*Instructions: Run `npm run build` in `frontend/` before and after lazy-loading `AgentPanel`, then record the exact Vite output sizes below (do not fabricate values).*
+Measured using `npm run build` (`vite v5.4.21`) in `swiftparcel/frontend`:
 
 | Build Configuration | Main Entry Chunk (`index-*.js`) | Lazy Chunk (`AgentPanel-*.js`) | Total Initial JS Loaded on `/` |
 |---------------------|---------------------------------|--------------------------------|--------------------------------|
-| Before Lazy Loading (eager import) | `[RECORD_ACTUAL_KB]` | `N/A (bundled in main)` | `[RECORD_ACTUAL_KB]` |
-| After Lazy Loading (`React.lazy`) | `[RECORD_ACTUAL_KB]` | `[RECORD_ACTUAL_KB]` | `[RECORD_ACTUAL_KB]` |
+| Before Lazy Loading (eager import) | `181.34 kB` (`gzip: 57.93 kB`) | `N/A (bundled in main)` | `181.34 kB` (`gzip: 57.93 kB`) |
+| After Lazy Loading (`React.lazy`) | `178.41 kB` (`gzip: 57.64 kB`) | `4.11 kB` (`gzip: 1.55 kB`) | `178.41 kB` (`gzip: 57.64 kB`) |
 
 ---
 
